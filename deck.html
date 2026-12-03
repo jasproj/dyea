@@ -108,6 +108,16 @@ h2 .ac { color: var(--gold); }
 .me-back:hover { background: var(--gold); color: #000; }
 [hidden] { display: none !important; }
 
+/* history */
+.hist { display: grid; gap: 6px; }
+.hist-row { display: grid; grid-template-columns: 118px 1fr; gap: 14px; background: var(--panel); border: 1px solid var(--hair); border-left: 3px solid var(--gold); border-radius: 4px; padding: 13px 14px; }
+.hist-y { font-family: 'VT323', monospace; font-size: 1.1rem; line-height: 1.15; color: var(--acid); }
+.hist-t { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 1.15rem; letter-spacing: .03em; line-height: 1.15; }
+.hist-n { color: var(--dim); font-size: .86rem; margin-top: 4px; }
+.gaps { margin-top: 10px; display: grid; gap: 6px; }
+.gap { background: var(--panel); border: 1px dashed var(--line); border-radius: 4px; padding: 11px 13px; font-size: .9rem; }
+@media (max-width: 480px) { .hist-row { grid-template-columns: 1fr; gap: 4px; } }
+
 .phase { margin-top: 30px; }
 .phase-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
 .phase-n { font-family: 'VT323', monospace; font-size: 1.3rem; color: var(--gold); }
@@ -172,6 +182,16 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--hair);
   <p class="me-hint">Everyone is needed for these.</p>
   <div class="rows" id="me-band"></div>
   <button class="me-back" id="me-back" type="button">See the full plan</button>
+</section>
+
+<section class="sec" id="history" hidden>
+  <div class="sec-head"><h2>Band <span class="ac">history</span></h2><span class="sec-tag mono">From the email archive</span></div>
+  <p class="sec-sub">What the record shows so far, oldest first. If a date or a detail is wrong, tell Jason and it gets fixed here.</p>
+  <div class="hist" id="hist"></div>
+  <h3 class="me-sub">Help fill the gaps</h3>
+  <p class="me-hint">Things nobody has written down yet.</p>
+  <div class="gaps" id="gaps"></div>
+  <button class="me-back" id="hist-back" type="button">See the full plan</button>
 </section>
 
 <section class="sec" id="next">
@@ -835,7 +855,80 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--hair);
   "sonic": "Keys and production.",
   "jerry": "Outlaw. Lead guitar.",
   "prod": "Claude. Builds, submissions, edits, and upkeep of this plan."
- }
+ },
+ "history": [
+  {
+   "y": "Late 1990s to 2002",
+   "t": "Gunburner",
+   "n": "Billy and Jason, with Shane Wanek on drums. Signed to Columbia/Sony and cut demos in Los Angeles with producer Matt Wallace. The deal ended and D'YEA came out of it."
+  },
+  {
+   "y": "2003",
+   "t": "Bassstar Mission",
+   "n": "The 13-track album, self-released. First show May 30 at the State Theatre."
+  },
+  {
+   "y": "Aug 2009",
+   "t": "The online push begins",
+   "n": "Manager Dan Eagan works the band on MySpace and the song-testing sites. A fan T-shirt design contest runs the same month."
+  },
+  {
+   "y": "Sep 2009",
+   "t": "Sweet Home Galaxy tests at 83%",
+   "n": "HitLab's song-comparison score. D'YEA sits at #4 under Rock on the Track Testing front page."
+  },
+  {
+   "y": "Oct 2009",
+   "t": "Three songs chart on the testing sites",
+   "n": "Sweet Home Galaxy reaches #3 at Track Testing. R U Down With D'YEA scores 84% on HitLab and a Platinum Audie on UPLAYA; Divine-A-Abolic earns a Platinum Audie too. UPLAYA names D'YEA a featured artist."
+  },
+  {
+   "y": "Fall 2009",
+   "t": "Gunburner reforms",
+   "n": "Billy, Jason and Shane play a run of local dates in October and November."
+  },
+  {
+   "y": "Jun 2011",
+   "t": "X-Rated Cake",
+   "n": "Billy, Sonic and Jason play a one-night electro house set on June 26."
+  },
+  {
+   "y": "Dec 2013",
+   "t": "Fourth Wall Baby",
+   "n": "A Gunburner EP goes into mixing: The Plan, Grab All You Can, Crazy World."
+  },
+  {
+   "y": "2014",
+   "t": "The EP becomes Dead Dove",
+   "n": "Sonic remixes the songs through the year and adds Highly Unlikely and Tomorrow. Jerry's guitar goes on. In August Billy gives the project its new name."
+  },
+  {
+   "y": "2015 to 2016",
+   "t": "Dead Dove: five songs and a comic book",
+   "n": "Released under Sonic Throne Publishing. Issue 1 of the comic is reprinted in August 2016 and sold with the album on Bandcamp."
+  },
+  {
+   "y": "Jul 2026",
+   "t": "Is This Real begins",
+   "n": "Sonic sends the first demo on July 23. It goes through an arrangement pass, a v11 in September and a final mix on October 19."
+  },
+  {
+   "y": "Oct 2026",
+   "t": "The remaster arrives",
+   "n": "Billy shares the remastered album on October 31, the same night Jerry sends round American Band."
+  },
+  {
+   "y": "Nov 2026",
+   "t": "Relaunch under way",
+   "n": "The new dyea.music goes live on November 19. Studio day is November 24."
+  }
+ ],
+ "gaps": [
+  "A 2009 email lists a song called Disclaimer next to All Around The World. What was it?",
+  "Gunburner's signing: late 1990s, or 2000 to 2002? Both appear in old bios.",
+  "Track 13, the Turtle Band remix, is missing from the remaster folder. Who has it?",
+  "Photos, flyers and press from 2003 and 2009. Anything you have fills this page in."
+ ]
 }
 </script>
 
@@ -848,7 +941,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--hair);
   var today = new Date(); today.setHours(0, 0, 0, 0);
   var start = dt(D.start), end = dt(D.end), DAY = 864e5;
   var filter = 'everyone';
-  try { var h = location.hash.slice(1); if (D.people[h] && h !== 'all') filter = h; } catch (e) {}
+  try { var h = location.hash.slice(1); if ((D.people[h] && h !== 'all') || h === 'history') filter = h; } catch (e) {}
 
   var all = [];
   D.phases.forEach(function (ph) { ph.items.forEach(function (it) { it.date = dt(it.d); it.phase = ph.n; all.push(it); }); });
@@ -909,10 +1002,11 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--hair);
     nextOpen = null; band.forEach(function (it) { b.appendChild(row(it)); });
   }
   function render() {
-    var personal = filter !== 'everyone';
-    ['next', 'roadmap', 'lanes', 'assets', 'decisions'].forEach(function (id) { show(id, !personal); });
-    show('mine', personal);
+    var hist = filter === 'history', personal = filter !== 'everyone' && !hist;
+    ['next', 'roadmap', 'lanes', 'assets', 'decisions'].forEach(function (id) { show(id, !personal && !hist); });
+    show('mine', personal); show('history', hist);
     [].forEach.call(document.querySelectorAll('.chip-btn'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === filter)); });
+    if (hist) return;
     if (personal) { renderMine(); return; }
     var list = all.filter(mine);
     nextOpen = list.filter(function (it) { return open(it) && it.date >= today; })[0] || null;
@@ -943,7 +1037,7 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--hair);
 
   /* filter chips */
   var fr = document.getElementById('filter');
-  [['everyone', 'Everyone'], ['jason', 'Jason'], ['billy', 'Billy'], ['sonic', 'Sonic'], ['jerry', 'Jerry'], ['prod', 'Production']].forEach(function (p) {
+  [['everyone', 'Everyone'], ['history', 'History'], ['jason', 'Jason'], ['billy', 'Billy'], ['sonic', 'Sonic'], ['jerry', 'Jerry'], ['prod', 'Production']].forEach(function (p) {
     var b = el('button', 'chip-btn', p[1]); b.type = 'button'; b.dataset.k = p[0];
     b.addEventListener('click', function () {
       filter = p[0];
@@ -967,6 +1061,9 @@ footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--hair);
   var dc = document.getElementById('dec');
   D.decisions.forEach(function (d) { var c = el('div', 'dec', d.t); c.appendChild(el('small', null, d.n)); dc.appendChild(c); });
 
+  var hb = document.getElementById('hist'); D.history.forEach(function (x) { var r = el('div', 'hist-row'); r.appendChild(el('div', 'hist-y', x.y)); var b = el('div'); b.appendChild(el('div', 'hist-t', x.t)); b.appendChild(el('div', 'hist-n', x.n)); r.appendChild(b); hb.appendChild(r); });
+  var gb = document.getElementById('gaps'); D.gaps.forEach(function (g) { gb.appendChild(el('div', 'gap', g)); });
+  document.getElementById('hist-back').addEventListener('click', function () { document.getElementById('me-back').click(); });
   document.getElementById('me-back').addEventListener('click', function () { filter = 'everyone'; try { history.replaceState(null, '', location.pathname); } catch (e) {} render(); window.scrollTo(0, 0); });
   render();
 })();
